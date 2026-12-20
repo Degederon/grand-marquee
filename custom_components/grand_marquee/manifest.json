@@ -4,6 +4,10 @@
   "after_dependencies": [
     "lovelace"
   ],
+  "categories": [
+    "news_social_media",
+    "productivity_information"
+  ],
   "codeowners": [
     "@Degederon"
   ],
