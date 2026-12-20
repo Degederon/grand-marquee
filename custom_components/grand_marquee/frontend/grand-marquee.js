@@ -3,7 +3,7 @@
  * Shipped and auto-registered by the grand_marquee integration (can also be
  * added manually as a dashboard resource).
  */
-const GM_VERSION = "1.2.1";
+const GM_VERSION = "1.2.2";
 
 // `plain` is the solid background used when style: plain and no custom color is set.
 const THEMES = {
@@ -445,7 +445,11 @@ class GrandMarqueeCard extends HTMLElement {
 
   connectedCallback() {
     if (document.fonts) document.fonts.addEventListener("loadingdone", this._onFonts);
-    if (this._config) this._applyPosition();
+    if (this._config) {
+      this._applyPosition();
+      // The dashboard may finish placing the card a moment later
+      requestAnimationFrame(() => { if (this.isConnected) this._applySpace(); });
+    }
     if (this._config && this._hass) this._ensureSources();
     if (this._base) { this._startScheduleTimer(); this._applyEffective(); }
     this._startWatchdog();
@@ -461,6 +465,8 @@ class GrandMarqueeCard extends HTMLElement {
     this._observed = false;
     if (document.fonts) document.fonts.removeEventListener("loadingdone", this._onFonts);
     this._trackArea(false);
+    if (this._roomArea) { this._roomArea.style[this._roomEdge] = ""; this._roomArea = null; }
+    if (this._gridSlot) { for (const k of ["position", "width", "height", "minHeight"]) this._gridSlot.style[k] = ""; this._gridSlot = null; }
     this._stopSources();
     clearInterval(this._schedTimer); this._schedTimer = null;
     clearInterval(this._urgentTimer); this._urgentTimer = null;
@@ -523,7 +529,6 @@ class GrandMarqueeCard extends HTMLElement {
            sidebar). The card itself can keep a gap where it sits so the bar
            doesn't cover the cards beneath it. */
         :host([fixed]) { height: 0; }
-        :host([fixed][reserve]) { height: var(--gm-height); }
         :host([fixed]) ha-card {
           position: fixed; z-index: 7; pointer-events: auto;
           left: calc(var(--gm-area-left, 0px) + ${num(c.offset, 12)}px);
@@ -671,6 +676,7 @@ class GrandMarqueeCard extends HTMLElement {
         </div>
       </ha-card>`;
     this.toggleAttribute("sched-hidden", !!c.hide);
+    this._applySpace();
     this._banner = this.shadowRoot.querySelector(".urgent-banner");
     this._banner.addEventListener("click", (e) => { e.stopPropagation(); this._hideUrgent(); });
     this._viewport = this.shadowRoot.querySelector(".viewport");
@@ -718,6 +724,41 @@ class GrandMarqueeCard extends HTMLElement {
     if (pinned && reserve) this.setAttribute("reserve", "");
     else this.removeAttribute("reserve");
     this._trackArea(pinned);
+    this._applySpace();
+  }
+
+  // A pinned bar floats over the dashboard, so its own spot shouldn't leave a gap.
+  // In a sections view every card gets a grid slot, so take the slot out of the
+  // grid. "Leave room" pads the whole dashboard at that edge instead, so no
+  // column's cards end up under the bar.
+  _applySpace() {
+    const pinned = this.hasAttribute("fixed") && this.isConnected;
+    const shown = pinned && !this.hasAttribute("sched-hidden") && !this.hasAttribute("hidden-empty");
+    const host = this.parentElement;
+    const slot = host && host.localName === "hui-card" ? host.parentElement : null;
+    const gridSlot = slot && slot.classList && slot.classList.contains("card") ? slot : null;
+    if (gridSlot && pinned) {
+      gridSlot.style.position = "absolute";
+      gridSlot.style.width = "0";
+      gridSlot.style.height = "0";
+      gridSlot.style.minHeight = "0";
+      this._gridSlot = gridSlot;
+    } else if (this._gridSlot) {
+      for (const k of ["position", "width", "height", "minHeight"]) this._gridSlot.style[k] = "";
+      this._gridSlot = null;
+    }
+    const area = shown && this.hasAttribute("reserve") ? this._findArea() : null;
+    const edge = this.getAttribute("fixed") === "top" ? "paddingTop" : "paddingBottom";
+    if (this._roomArea && (this._roomArea !== area || this._roomEdge !== edge)) {
+      this._roomArea.style[this._roomEdge] = "";
+      this._roomArea = null;
+    }
+    if (area) {
+      const c = this._config || {};
+      area.style[edge] = `${num(c.height, 56) + num(c.offset, 12)}px`;
+      this._roomArea = area;
+      this._roomEdge = edge;
+    }
   }
 
   // Line a pinned bar up with the dashboard area, so it never covers the sidebar.
@@ -956,7 +997,12 @@ class GrandMarqueeCard extends HTMLElement {
         const allDay = typeof e.start === "string" && e.start.length <= 10;
         const start = allDay ? new Date(e.start + "T00:00:00") : new Date(e.start);
         const day = this._dayLabel(start);
-        const when = allDay ? (day || this._t("today")) : `${day ? day + " " : ""}${start < now ? this._cap(this._t("now")) : this._time(start)}`;
+        // An event already under way just says "Now", even if it started on an earlier day
+        const when = allDay
+          ? (day || this._t("today"))
+          : start < now
+            ? this._cap(this._t("now"))
+            : `${day ? day + " " : ""}${this._time(start)}`;
         return { pre: when, text: e.summary || "", icon: "mdi:calendar", tag: this._t("tag_calendar") };
       });
   }
@@ -1247,8 +1293,10 @@ class GrandMarqueeCard extends HTMLElement {
     this._items = items;
 
     const c = this._config;
+    const wasEmpty = this.hasAttribute("hidden-empty");
     if (!items.length && c.hide_when_empty) this.setAttribute("hidden-empty", "");
     else this.removeAttribute("hidden-empty");
+    if (wasEmpty !== this.hasAttribute("hidden-empty")) this._applySpace();
     this._checkUrgent();
 
     if (!items.length) {

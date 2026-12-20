@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.2] - 2026-12-20
+
+### Fixed
+
+- **A pinned marquee no longer leaves an empty gap in a Sections dashboard.** Its spot used to take up a row even though the bar floats at the edge of the screen.
+- **A marquee pinned to the top no longer covers cards in other columns.** **Leave room so it doesn't cover cards** now moves the whole dashboard clear of the bar (at the top or bottom), not just the column the card sits in.
+- Calendar events that are already under way now say **Now**, instead of the day they started followed by "Now".
+
+### Changed
+
+- Ready for the HACS default list: automatic HACS and hassfest checks run on every change, the manifest lists the code owner and categories, and the README has one-click **Open in HACS** and **Add integration** buttons, plus Privacy and Comments and feedback sections.
+
 ## [1.2.1] - 2026-11-02
 
 ### Fixed

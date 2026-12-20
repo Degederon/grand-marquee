@@ -1,16 +1,22 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/Degederon/grand-marquee/main/custom_components/grand_marquee/brand/icon@2x.png" alt="Grand Marquee icon" width="96">
+
 # Grand Marquee
 
 **A smooth, frosted-glass scrolling marquee for Home Assistant.**
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.2.1-6E56CF.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.2-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+[![Open your Home Assistant instance and open the Grand Marquee repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=grand-marquee&category=integration)
+
 </div>
+
+Created by Degederon as a concept Home Assistant integration application. Be sure to [post your comments and feedback](https://github.com/Degederon/grand-marquee/issues)!
 
 Beautiful design and ease of use. https://github.com/Degederon/grand-marquee
 
@@ -31,6 +37,8 @@ Grand Marquee puts a rolling ticker on your Home Assistant dashboard: your own m
 - [Automation examples](#automation-examples)
 - [Languages](#languages)
 - [Troubleshooting](#troubleshooting)
+- [Privacy](#privacy)
+- [Comments and feedback](#comments-and-feedback)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -135,6 +143,16 @@ Follow these parts in order. Each one only needs to be done once.
 
 **Using HACS (earlier versions)**
 
+The quickest way is the button below. It opens Grand Marquee in HACS on your own Home Assistant.
+
+[![Open your Home Assistant instance and open the Grand Marquee repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=grand-marquee&category=integration)
+
+1. Select the button. If asked, enter your Home Assistant address and select **Open link**.
+2. Select **Download** (bottom right), then **Download** again.
+3. Restart Home Assistant.
+
+To add it by hand instead:
+
 1. In HACS, open the menu (⋮) and select **Custom repositories**.
 2. Paste `https://github.com/Degederon/grand-marquee`, choose the category **Integration**, and select **Add**.
 3. Search for **Grand Marquee** and install it.
@@ -148,7 +166,9 @@ Follow these parts in order. Each one only needs to be done once.
 
 ### Part 2: Turn on the integration
 
-Downloading the integration is not enough; it also has to be added.
+Downloading the integration is not enough; it also has to be added. After restarting, select this button, or follow the steps below:
+
+[![Open your Home Assistant instance and start setting up Grand Marquee.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=grand_marquee)
 
 1. Go to **Settings → Devices & services**.
 2. Select **+ Add integration** (bottom right).
@@ -279,7 +299,7 @@ messages:
 | `speed`, `direction` | 70, `left` | Pixels per second, and `left` or `right`. |
 | `height`, `border_radius`, `gap`, `separator` | 56, 18, 40, `•` | |
 | `position`, `offset` | `inline`, 12 | `top` and `bottom` pin the marquee to the screen; `offset` is the distance from the edge. |
-| `reserve_space` | `true` for top, `false` for bottom | When pinned, leave a gap the marquee's height where the card sits, so it doesn't cover the cards below it. |
+| `reserve_space` | `true` for top, `false` for bottom | When pinned, add room the marquee's height at that edge of the whole dashboard, so it doesn't cover any cards. The card itself never leaves a gap where it sits. |
 | `fade_edges`, `pause_on_hover`, `show_icons` | `true` | |
 | `tap_to_pause` | `true` | Tap the marquee to pause and resume. |
 | `hide_when_empty`, `empty_text` | `false`, `No messages` | |
@@ -331,7 +351,7 @@ position: bottom
 
 Pinned to the top, just under the header. The Midnight preset keeps it calm on a dark screen.
 
-Put it first on the dashboard. A bar pinned to the top leaves a gap its own height where it sits, so it doesn't cover the cards below it.
+A bar pinned to the top moves the whole dashboard down by its own height, so it doesn't cover any cards. It doesn't matter where the card sits.
 
 ```yaml
 type: custom:grand-marquee
@@ -850,7 +870,7 @@ Your browser hasn't loaded the marquee's display file. Work through these steps 
 |---|---|
 | The marquee says **No messages** | Nothing has been posted yet. Post one as described in [Part 5](#part-5-post-your-first-message), or add static `messages` or `entities` to the card. |
 | A tile says **Grand Marquee – Up-to-date** | That is the Marketplace's update tracker, not the marquee. Delete the tile and add the marquee as described in [Part 4](#part-4-add-the-marquee-to-a-dashboard). |
-| The pinned marquee covers something | Move the card to the top of the dashboard and turn on **Leave room so it doesn't cover cards** under **Layout & placement**. You can also change **Edge offset**, or switch **Placement** to the other edge. |
+| The pinned marquee covers something | Turn on **Leave room so it doesn't cover cards** under **Layout & placement**. The whole dashboard then moves clear of the bar. You can also change **Edge offset**, or switch **Placement** to the other edge. |
 | The font didn't change | Web fonts need internet access on the display. Check the tablet is online, or choose a font that isn't downloaded (theme, System, Serif, Monospace or Rounded). |
 | The colours look washed out on the glass style | The glass lets the background show through. Raise **Tint strength**, or switch **Style** to **Plain** for a solid colour. |
 | The marquee isn't moving | Update to 1.2.1 or later, restart Home Assistant and hard-refresh the browser (**Ctrl + Shift + R**). If it's still, it may be paused: tap it once. If **Stop scrolling when the device asks for less motion** is on, it stays still on devices with reduce motion turned on. |
@@ -865,10 +885,22 @@ Your browser hasn't loaded the marquee's display file. Work through these steps 
 | The Marketplace doesn't offer an update | Open **Grand Marquee** in the Marketplace, open the **⋮** menu and choose **Update information**. Updates appear once a new release is published on GitHub. |
 | The marquee still looks like the old version after an update | Restart Home Assistant, then hard-refresh the browser or reset the companion app's frontend cache. The integration updates the version number in your resources automatically. |
 
+## Privacy
+
+- Grand Marquee has no account, no sign-up and no tracking. Your messages are stored only in your own Home Assistant (in `.storage`).
+- **News** (only if you turn on news topics): Home Assistant reads public headlines from Google News (`news.google.com`), plus any feeds you add yourself.
+- **Sports** (only if you pick leagues): Home Assistant reads public scores from ESPN (`site.api.espn.com`).
+- **Web fonts** (only if you pick one): the display downloads the font from Google Fonts. The theme, System, Serif, Monospace and Rounded fonts never download anything.
+- Weather, calendars, to-do lists, people and sensors are read from your own Home Assistant and never leave it.
+
+## Comments and feedback
+
+This is a concept app and your ideas shape what comes next. [Open an issue](https://github.com/Degederon/grand-marquee/issues) to report a problem, ask a question or suggest a feature. Screenshots of your setup are always welcome.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. When reporting a problem, please include your Home Assistant version, browser, and any relevant entries from the Home Assistant log.
 
 ## License
 
-Released under the [MIT License](LICENSE).
+[MIT](LICENSE) © 2026 Degederon
