@@ -4,7 +4,9 @@
   "after_dependencies": [
     "lovelace"
   ],
-  "codeowners": [],
+  "codeowners": [
+    "@Degederon"
+  ],
   "config_flow": true,
   "dependencies": [
     "frontend",
@@ -16,5 +18,5 @@
   "issue_tracker": "https://github.com/Degederon/grand-marquee/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "1.2.1"
+  "version": "1.2.2"
 }
