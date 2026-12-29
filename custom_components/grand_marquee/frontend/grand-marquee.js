@@ -3,7 +3,7 @@
  * Shipped and auto-registered by the grand_marquee integration (can also be
  * added manually as a dashboard resource).
  */
-const GM_VERSION = "1.2.3";
+const GM_VERSION = "1.2.4";
 
 // `plain` is the solid background used when style: plain and no custom color is set.
 const THEMES = {
