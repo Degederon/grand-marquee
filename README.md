@@ -8,7 +8,7 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
-[![Version](https://img.shields.io/badge/version-1.2.2-6E56CF.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.2.3-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -293,7 +293,7 @@ messages:
 | `border_width` | 1 (glass), 0 (plain) | Pixels. |
 | `blur` | 18 | Background blur in pixels (glass only). |
 | `font_family` | `theme` | `theme`, `system`, `serif`, `mono`, `rounded`, `inter`, `poppins`, `roboto`, `montserrat`, `nunito`, `quicksand`, `playfair`, `bebas`, `orbitron`, `jetbrains`, or `custom`. |
-| `font_family_custom` | – | Any font name, used with `font_family: custom`. |
+| `font_family_custom` | – | Any font name, used with `font_family: custom`. Letters, numbers, spaces and hyphens only; anything else is left out. |
 | `load_web_font` | `false` | With `custom`, also download that font from Google Fonts. |
 | `font_size`, `font_weight`, `uppercase` | 20, 500, `false` | Web fonts only come in the weights they ship (Bebas Neue has 400 only). |
 | `speed`, `direction` | 70, `left` | Pixels per second, and `left` or `right`. |

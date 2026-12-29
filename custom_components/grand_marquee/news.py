@@ -15,7 +15,7 @@ import html
 import logging
 import re
 from typing import Any
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 import xml.etree.ElementTree as ET
 
 import aiohttp
@@ -105,6 +105,17 @@ def _published(value: str) -> str | None:
     return parsed.isoformat() if parsed else None
 
 
+
+def _safe_link(value: str | None) -> str:
+    """Return the link only if it is a plain http(s) address, else an empty string."""
+    link = (value or "").strip()
+    try:
+        scheme = urlparse(link).scheme.lower()
+    except ValueError:
+        return ""
+    return link if scheme in ("http", "https") else ""
+
+
 def parse_feed(body: str, category: str, label: str, limit: int) -> tuple[str, list[dict[str, Any]]]:
     """Parse RSS 2.0 or Atom into headlines. Returns (feed title, headlines)."""
     root = ET.fromstring(body)
@@ -131,7 +142,7 @@ def parse_feed(body: str, category: str, label: str, limit: int) -> tuple[str, l
             if len(tail) <= 40:
                 title, source = head, tail
         link_el = _child(entry, "link")
-        link = (link_el.get("href") if is_atom and link_el is not None else _text(link_el)) or ""
+        link = _safe_link(link_el.get("href") if is_atom and link_el is not None else _text(link_el))
         date = _text(_child(entry, "updated" if is_atom else "pubDate")) or _text(_child(entry, "published"))
         out.append(
             {

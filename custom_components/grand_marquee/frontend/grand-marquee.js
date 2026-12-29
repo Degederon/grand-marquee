@@ -3,7 +3,7 @@
  * Shipped and auto-registered by the grand_marquee integration (can also be
  * added manually as a dashboard resource).
  */
-const GM_VERSION = "1.2.2";
+const GM_VERSION = "1.2.3";
 
 // `plain` is the solid background used when style: plain and no custom color is set.
 const THEMES = {
@@ -61,14 +61,32 @@ function loadGoogleFont(family, weights) {
   document.head.appendChild(link);
 }
 
+// A font name may only hold letters, digits, spaces and hyphens. Anything else is
+// dropped, so a pasted card config can never break out of the card's CSS.
+function safeFontName(v) {
+  return String(v || "").replace(/[^A-Za-z0-9 \-]/g, "").replace(/\s+/g, " ").trim().slice(0, 64);
+}
+
+// Only http(s) links are ever opened. Anything else (javascript:, data:, a bare
+// path) is treated as no link at all.
+function safeLink(v) {
+  if (typeof v !== "string" || !v.trim()) return null;
+  try {
+    const u = new URL(v.trim());
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 // Returns the CSS font-family stack for a config, loading web fonts if needed.
 function resolveFont(c) {
   const key = c.font_family || "theme";
   if (key === "custom") {
-    const name = String(c.font_family_custom || "").trim();
+    const name = safeFontName(c.font_family_custom);
     if (!name) return FONTS.theme.css;
     if (c.load_web_font) loadGoogleFont(name, "");
-    return `"${name.replace(/"/g, "")}", ${FONTS.system.css}`;
+    return `"${name}", ${FONTS.system.css}`;
   }
   const f = FONTS[key] || FONTS.theme;
   if (f.google) {
@@ -506,6 +524,8 @@ class GrandMarqueeCard extends HTMLElement {
     const p = this._palette();
     const font = resolveFont(c);
     const fade = c.fade_edges ? "linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%)" : "none";
+    // Set from code, never written into the <style> text below
+    this.style.setProperty("--gm-font-family", font);
     this.shadowRoot.innerHTML = `
       <style>
         :host {
@@ -515,7 +535,6 @@ class GrandMarqueeCard extends HTMLElement {
           --gm-accent: rgb(${rgb(p.accent)});
           --gm-border: rgba(${rgb(p.border)}, ${p.plain ? 1 : 0.38});
           --gm-border-width: ${p.borderWidth}px;
-          --gm-font-family: ${font};
           --gm-glow: rgba(${rgb(p.glow)}, ${p.glowStrength});
           --gm-blur: ${num(c.blur, 18)}px;
           --gm-radius: ${num(c.border_radius, 18)}px;
@@ -692,8 +711,9 @@ class GrandMarqueeCard extends HTMLElement {
     this._viewport.addEventListener("click", (e) => {
       const el = e.target.closest && e.target.closest(".item");
       const item = el && this._items ? this._items[+el.dataset.i] : null;
-      if (item && item.link && c.open_links !== false) {
-        window.open(item.link, "_blank", "noopener");
+      const link = item ? safeLink(item.link) : null;
+      if (link && c.open_links !== false) {
+        window.open(link, "_blank", "noopener");
         return;
       }
       if (item && item.dismiss && c.dismiss_on_tap && this._hass) {
@@ -1266,7 +1286,7 @@ class GrandMarqueeCard extends HTMLElement {
       let list;
       try { list = build[src](); } catch (e) { list = []; }
       const color = c[`${src}_color`] || (src === "alerts" ? ALERT_RGB : null);
-      return list.map((it) => ({ ...it, src, color: it.color || color || undefined }));
+      return list.map((it) => ({ ...it, src, link: safeLink(it.link), color: it.color || color || undefined }));
     });
   }
 

@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
+## [1.2.3] - 2026-12-28
+
+### Security
+
+- **Only web links open.** Tapping a headline or message now opens its link only if it starts with `http://` or `https://`. Links such as `javascript:` or `data:` are ignored, whether they come from a news feed, a message sensor's attributes or the card's own settings. News feeds also drop them before they reach the sensor.
+- **Custom font names are cleaned.** A custom font name may only contain letters, numbers, spaces and hyphens, and the font is now applied from code instead of being written into the card's style sheet. A pasted card config can no longer slip HTML or script into the dashboard.
+
+Thanks to @frenck for the review.
+
 ## [1.2.2] - 2026-12-20
 
 ### Fixed
