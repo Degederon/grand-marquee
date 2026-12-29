@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- Grand Marquee is now in the HACS catalog. The README's install steps start with simply searching for **Grand Marquee** in HACS, and the badge now says **HACS Default**.
+
 ## [1.2.3] - 2026-12-28
 
 ### Security

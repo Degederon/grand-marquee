@@ -6,7 +6,7 @@
 
 **A smooth, frosted-glass scrolling marquee for Home Assistant.**
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2024.11%2B-18BCF2.svg?logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![Version](https://img.shields.io/badge/version-1.2.3-6E56CF.svg)](CHANGELOG.md)
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Deutsch%20%7C%20Espa%C3%B1ol%20%7C%20Fran%C3%A7ais-2E9E6B.svg)](#languages)
@@ -121,8 +121,8 @@ A single installation provides two components:
 
 ## Requirements
 
-- Home Assistant **2024.11** or later. On **2026.11** and later, install through the built-in **Marketplace**; on earlier versions, use **HACS**.
-- A GitHub account, to add the repository to the Marketplace or HACS.
+- Home Assistant **2024.11** or later.
+- [HACS](https://hacs.xyz), or on Home Assistant **2026.11** and later the built-in **Marketplace**.
 - Internet access on Home Assistant, only for news and sports; on the display, only if you choose one of the web fonts.
 - For message board notes: [Glass Message Board](https://github.com/Degederon/GlassMessageBoard).
 - For weather, calendar and to-do: any weather, calendar or to-do integration you already use in Home Assistant.
@@ -133,6 +133,19 @@ Follow these parts in order. Each one only needs to be done once.
 
 ### Part 1: Install the integration
 
+**Using HACS**
+
+Grand Marquee is in the HACS catalog, so there is nothing to add first.
+
+1. Open **HACS** in the sidebar.
+2. Search for **Grand Marquee** and open it.
+3. Select **Download** (bottom right), then **Download** again.
+4. Restart Home Assistant: **Settings → System**, select the power icon (top right), then **Restart Home Assistant**.
+
+Or select this button to open Grand Marquee in HACS straight away (if asked, enter your Home Assistant address and select **Open link**), then continue from step 3:
+
+[![Open your Home Assistant instance and open the Grand Marquee repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=grand-marquee&category=integration)
+
 **Using the Marketplace (Home Assistant 2026.11 and later)**
 
 1. Go to **Settings → Marketplace**.
@@ -140,23 +153,6 @@ Follow these parts in order. Each one only needs to be done once.
 3. Choose **Add via link**, paste `https://github.com/Degederon/grand-marquee`, and choose **Integration** if asked. You may be asked to connect your GitHub account.
 4. Open **Grand Marquee** and select **Install**.
 5. Restart Home Assistant: **Settings → System**, select the power icon (top right), then **Restart Home Assistant**.
-
-**Using HACS (earlier versions)**
-
-The quickest way is the button below. It opens Grand Marquee in HACS on your own Home Assistant.
-
-[![Open your Home Assistant instance and open the Grand Marquee repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Degederon&repository=grand-marquee&category=integration)
-
-1. Select the button. If asked, enter your Home Assistant address and select **Open link**.
-2. Select **Download** (bottom right), then **Download** again.
-3. Restart Home Assistant.
-
-To add it by hand instead:
-
-1. In HACS, open the menu (⋮) and select **Custom repositories**.
-2. Paste `https://github.com/Degederon/grand-marquee`, choose the category **Integration**, and select **Add**.
-3. Search for **Grand Marquee** and install it.
-4. Restart Home Assistant.
 
 **Manual installation**
 
